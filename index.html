@@ -5,7 +5,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M50 5 L89 72.5 L11 27.5 L50 95 L89 27.5 L11 72.5 Z%22 fill=%22none%22 stroke=%22%23c27bff%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cg fill=%22%23c27bff%22%3E%3Ccircle cx=%2250%22 cy=%2243%22 r=%226%22/%3E%3Ccircle cx=%2256.7%22 cy=%2247.8%22 r=%226%22/%3E%3Ccircle cx=%2254.1%22 cy=%2255.7%22 r=%226%22/%3E%3Ccircle cx=%2245.9%22 cy=%2255.7%22 r=%226%22/%3E%3Ccircle cx=%2243.3%22 cy=%2247.8%22 r=%226%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Índice Esquina 93</title>
-<meta name="claude:search" content="Índice pesquisável dos episódios de um podcast sobre Thelema, Cabala e Tarot, com minutagens, temas, palavras-chave, notas de revisão e glossário. Uma aba reúne os comentários do YouTube e do Spotify, com busca, e outra a biblioteca de livros e baralhos citados, com links de afiliados. Destaques levam ao financiamento coletivo, aos sites dos apresentadores e ao canal e ao podcast do programa. Visual escuro com uma tábua de casas que acendem conforme a busca.">
+<meta name="claude:search" content="Índice pesquisável dos episódios de um podcast sobre Thelema, Cabala e Tarot, com minutagens, temas, e palavras-chave. Uma aba reúne os comentários do YouTube e do Spotify, com busca, e outra a biblioteca de livros e baralhos citados, com links de afiliados. Destaques levam ao financiamento coletivo, aos sites dos apresentadores e ao canal e ao podcast do programa. Visual escuro com uma tábua de casas que acendem conforme a busca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -210,8 +210,6 @@ footer{border-top:1px solid var(--line)}
   <div class="bar"><span class="count" id="count"></span><span class="hint">Clique na minutagem (exemplo: <b>12:34</b>) para assistir no YouTube a partir daquele ponto.</span><button type="button" id="clear">Limpar busca</button></div>
   <div id="list"></div>
 </div></main>
-
-<section class="band notes"><div class="wrap" id="notes"></div></section>
 
 <section class="band" id="comments" hidden><div class="wrap">
   <h2>Comentários do YouTube e do Spotify</h2>
@@ -2291,16 +2289,7 @@ function render(){
   try{localStorage.setItem("e93q",raw)}catch(e){}
 }
 
-function renderNotes(){
-  const sel=$("#ep").value;
-  $("#notes").innerHTML=`<h2>Revisão do conteúdo por episódio</h2><p class="ai-note" style="margin:-4px 0 14px;font-size:.88em;color:var(--mute);font-style:italic">Nota: estas críticas foram geradas automaticamente por IA a partir das legendas e podem conter erros; confira as fontes antes de citá-las.</p>
-   <p class="lead" style="margin-bottom:4px">O que conferir ao estudar cada episódio. Escolha um episódio no filtro acima para abrir só a revisão dele.</p>
-   <div class="legend"><span class="fx">Ajuste ou correção factual</span><span>Opinião ou ponto que confere</span></div>`+
-   EPISODES.filter(e=>!sel||e.id===sel).map(e=>`<details class="epn-d"${sel?" open":""}><summary>${esc(e.title)}</summary>
-   <ul>${e.notes.map(n=>`<li class="${n[0]==="fix"?"fix":""}"><b>${esc(n[1])}</b>${esc(n[2])}</li>`).join("")}</ul>
-   <details><summary>Termos que a legenda automática errou (${e.glossary.length})</summary>
-   <table class="stack"><thead><tr><th>Na legenda</th><th>Correto</th></tr></thead><tbody>${e.glossary.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join("")}</tbody></table></details></details>`).join("");
-}
+function renderNotes(){}
 
 $("#f").addEventListener("submit",ev=>ev.preventDefault());
 $("#q").addEventListener("input",render);$("#ep").addEventListener("change",()=>{render();renderNotes();renderChips()});
@@ -2363,7 +2352,7 @@ function renderBib(){
 function showTab(m){
   const v=m===true?"com":m===false?"idx":m;
   $("#tab-idx").setAttribute("aria-selected",v==="idx");$("#tab-com").setAttribute("aria-selected",v==="com");$("#tab-bib").setAttribute("aria-selected",v==="bib");
-  $("main").hidden=v!=="idx";$(".notes").hidden=v!=="idx";$("#comments").hidden=v!=="com";$("#bib").hidden=v!=="bib";
+  $("main").hidden=v!=="idx";$("#comments").hidden=v!=="com";$("#bib").hidden=v!=="bib";
   if(v==="com")renderComments();if(v==="bib")renderBib();
   try{const h=v==="bib"?"#biblioteca":v==="com"?"#comentarios":"";if(location.hash!==h)history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}
 }
